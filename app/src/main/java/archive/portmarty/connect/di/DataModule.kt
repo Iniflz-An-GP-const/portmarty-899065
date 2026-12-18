@@ -1,10 +1,12 @@
 package archive.portmarty.connect.di
 
+import archive.portmarty.connect.data.repository.GhvmrktOverlayRepository
 import archive.portmarty.connect.data.repository.CartRepository
 import archive.portmarty.connect.data.repository.OnboardingRepository
 import archive.portmarty.connect.data.repository.OrderRepository
 import archive.portmarty.connect.data.repository.ProductRepository
 
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
@@ -19,6 +21,13 @@ val dataModule = module {
     }
 
     single { ProductRepository() }
+
+    single {
+        GhvmrktOverlayRepository(
+            context = androidContext(),
+            coroutineDispatcher = get(named("IO"))
+        )
+    }
 
     single {
         CartRepository(

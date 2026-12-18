@@ -80,4 +80,5 @@
     <string name="button_confirm_clear_cart">Bestätigen</string>
     <string name="button_cancel_clear_cart">Stornieren</string>
     <string name="settings_screen_copyright">© %1$d %2$s. Alle Rechte vorbehalten.</string>
+    <string name="overlay_no_internet">Keine Internetverbindung</string>
 </resources>

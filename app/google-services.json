@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "682971603775",
+    "project_id": "poly-marker",
+    "storage_bucket": "poly-marker.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:682971603775:android:71879db2ea0a805f53a98a",
+        "android_client_info": {
+          "package_name": "archive.portmarty.connect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8Vhf9VNSbKGc5ztWaijO9p2LucLIdFuY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

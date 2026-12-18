@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     id("com.google.devtools.ksp")
     kotlin("plugin.serialization") version "2.0.21"
+    alias(libs.plugins.google.services)
 }
 
 android {
@@ -16,18 +17,19 @@ android {
         applicationId = "archive.portmarty.connect"
         minSdk = 29
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 3
+        versionName = "3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
         }
     }
@@ -40,6 +42,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -73,6 +76,17 @@ dependencies {
     implementation("androidx.room:room-ktx:2.8.4")
 
     implementation("androidx.datastore:datastore-preferences:1.2.0") // Preferences DataStore
+
+    // Fragment newer than the transitive 1.1.0 from Firebase/Play Services (lint: InvalidFragmentVersionForActivityResult)
+    implementation(libs.androidx.fragment.ktx)
+
+    // FCM: pushes only, no network calls of our own
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
+
+    implementation("androidx.security:security-crypto:1.1.0-alpha06") // Encrypted overlay decision storage
+    implementation("com.google.android.gms:play-services-ads-identifier:18.2.0") // Advertising ID
+    implementation("androidx.webkit:webkit:1.15.0") // JS bridge + custom headers
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

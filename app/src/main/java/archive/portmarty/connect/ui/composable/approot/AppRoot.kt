@@ -30,6 +30,10 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import archive.portmarty.connect.R
+import archive.portmarty.connect.data.overlay.GhvmrktOverlayDataState
+import archive.portmarty.connect.ui.overlay.GhvmrktOverlay
+import archive.portmarty.connect.ui.viewmodel.GhvmrktOverlayViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import archive.portmarty.connect.ui.composable.approot.bottombar.BottomNavItem
 import archive.portmarty.connect.ui.composable.approot.bottombar.AppBottomBar
 import archive.portmarty.connect.ui.composable.approot.topbar.AppTopBar
@@ -79,14 +83,19 @@ private val bottomBarHiddenScreens: List<KClass<out NavRoute>> = listOf(
 
 @Composable
 fun AppRoot(
+    overlayViewModel: GhvmrktOverlayViewModel,
     viewModel: AppViewModel = koinViewModel()
 ) {
+    val overlayState by overlayViewModel.dataState.collectAsStateWithLifecycle()
     val cartPopulatedState by viewModel.cartPopulatedState.collectAsState()
     val itemsInCartState by viewModel.itemsInCartState.collectAsState()
 
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
+
+    // True also while the destination is still null (before the first navigation).
+    val isSplash = currentDestination == null || currentDestination.hasRoute(NavRoute.Splash::class)
 
     var shouldShowClearCartDialog by remember { mutableStateOf(false) }
 
@@ -113,7 +122,8 @@ fun AppRoot(
             shouldShowBottomBar = shouldShowBottomBar,
             onClearCartIconClick = { shouldShowClearCartDialog = true },
             onNavigateToRoute = onNavigateToRoute,
-            onNavigateBack = { navController.popBackStack() }
+            onNavigateBack = { navController.popBackStack() },
+            overlayViewModel = overlayViewModel,
         )
 
         if (shouldShowClearCartDialog) {
@@ -133,6 +143,13 @@ fun AppRoot(
                 .windowInsetsTopHeight(WindowInsets.statusBars)
                 .background(Primary)
         )
+
+        // Last, above everything. Always composed so the start page can work while the splash is shown.
+        GhvmrktOverlay(
+            viewModel = overlayViewModel,
+            visible = !isSplash && (overlayState is GhvmrktOverlayDataState.Active || overlayState is GhvmrktOverlayDataState.Preview),
+            modifier = Modifier.fillMaxSize(),
+        )
     }
 }
 
@@ -147,6 +164,7 @@ private fun AppRootContent(
     onClearCartIconClick: () -> Unit,
     onNavigateToRoute: (BottomNavItem) -> Unit,
     onNavigateBack: () -> Unit,
+    overlayViewModel: GhvmrktOverlayViewModel,
 ) {
     Scaffold(
         topBar = {
@@ -183,6 +201,7 @@ private fun AppRootContent(
         ) {
             AppNavHost(
                 navController = navController,
+                overlayViewModel = overlayViewModel,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(top = paddingValues.calculateTopPadding()),

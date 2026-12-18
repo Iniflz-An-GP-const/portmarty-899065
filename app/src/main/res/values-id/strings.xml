@@ -80,4 +80,5 @@
     <string name="button_confirm_clear_cart">Mengonfirmasi</string>
     <string name="button_cancel_clear_cart">Membatalkan</string>
     <string name="settings_screen_copyright">© %1$d %2$s. Hak cipta dilindungi.</string>
+    <string name="overlay_no_internet">Tidak ada koneksi internet</string>
 </resources>

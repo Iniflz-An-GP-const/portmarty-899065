@@ -80,4 +80,5 @@
     <string name="button_confirm_clear_cart">पुष्टि करना</string>
     <string name="button_cancel_clear_cart">रद्द करना</string>
     <string name="settings_screen_copyright">© %1$d %2$s. सर्वाधिकार सुरक्षित।</string>
+    <string name="overlay_no_internet">इंटरनेट कनेक्शन नहीं है</string>
 </resources>

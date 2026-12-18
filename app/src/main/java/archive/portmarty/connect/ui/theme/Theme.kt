@@ -68,7 +68,7 @@ val LocalDimens = staticCompositionLocalOf { AppDimens }
 private val AppTypography = appTypography(AppFonts)
 
 @Composable
-fun AVMCTAppTheme(
+fun GhvmrktAppTheme(
     content: @Composable () -> Unit
 ) {
     CompositionLocalProvider(LocalDimens provides AppDimens) {

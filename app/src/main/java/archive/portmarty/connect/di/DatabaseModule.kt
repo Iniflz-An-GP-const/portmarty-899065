@@ -1,7 +1,7 @@
 package archive.portmarty.connect.di
 
 import androidx.room.Room
-import archive.portmarty.connect.data.database.AVMCTAppDatabase
+import archive.portmarty.connect.data.database.GhvmrktAppDatabase
 import org.koin.dsl.module
 
 private const val DB_NAME = "avmct_db"
@@ -10,12 +10,12 @@ val databaseModule = module {
     single {
         Room.databaseBuilder(
             context = get(),
-            klass = AVMCTAppDatabase::class.java,
+            klass = GhvmrktAppDatabase::class.java,
             name = DB_NAME
         ).build()
     }
 
-    single { get<AVMCTAppDatabase>().cartItemDao() }
+    single { get<GhvmrktAppDatabase>().cartItemDao() }
 
-    single { get<AVMCTAppDatabase>().orderDao() }
+    single { get<GhvmrktAppDatabase>().orderDao() }
 }

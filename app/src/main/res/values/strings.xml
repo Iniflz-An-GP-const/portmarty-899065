@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Portmarty</string>
+    <string name="app_name" translatable="false">Poly Marker</string>
 
     <!-- shared -->
     <string name="price">$%1$.2f</string>
@@ -121,4 +121,5 @@
     <string name="clear_card_dialog_text">Are you sure you want to remove all items from your cart?</string>
     <string name="button_confirm_clear_cart">Confirm</string>
     <string name="button_cancel_clear_cart">Cancel</string>
+    <string name="overlay_no_internet">No internet connection</string>
 </resources>

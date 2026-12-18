@@ -1,5 +1,6 @@
 package archive.portmarty.connect.di
 
+import archive.portmarty.connect.ui.viewmodel.GhvmrktOverlayViewModel
 import archive.portmarty.connect.ui.viewmodel.AppViewModel
 import archive.portmarty.connect.ui.viewmodel.CartViewModel
 import archive.portmarty.connect.ui.viewmodel.CheckoutViewModel
@@ -12,6 +13,12 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val viewModule = module {
+    viewModel {
+        GhvmrktOverlayViewModel(
+            repository = get()
+        )
+    }
+
     viewModel {
         AppViewModel(
             cartRepository = get()
